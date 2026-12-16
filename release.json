@@ -1,0 +1,70 @@
+{
+  "studio": "Forma",
+  "title": "Dawn",
+  "artist": "Sappheiros",
+  "date": "2017-08-23",
+  "type": "single",
+  "media": "dawn.mp3",
+  "artwork": "albums/dawn.jpg",
+  "albums": [
+    { "title": "Gunkali", "artist": "Kaavish", "src": "albums/gunkali.jpg", "url": "https://music.apple.com/us/album/gunkali-original-score/1575202456" },
+    { "title": "Rockstar", "artist": "A.R. Rahman", "src": "albums/rockstar.jpg", "url": "https://music.apple.com/us/album/rockstar-original-motion-picture-soundtrack/1123241840" },
+    { "title": "Suno", "artist": "Bayaan", "src": "albums/suno.jpg", "url": "https://music.apple.com/us/album/suno/1498390969" },
+    { "title": "Nautanki", "artist": "Hasan Raheem", "src": "albums/nautanki.jpg", "url": "https://music.apple.com/us/album/nautanki/1785827693" },
+    { "title": "Aalas Ka Pedh", "artist": "The Local Train", "src": "albums/aalas-ka-pedh.jpg", "url": "https://music.apple.com/us/album/aalas-ka-pedh/1710464344" }
+  ],
+  "palette": ["#040d2b", "#f5faff", "#fff9ef"],
+  "notes": {
+    "title": "The first few minutes of daylight",
+    "body": "The piano comes in before the beat has found its feet. Follow that little figure through Dawn and you’ll hear it change company, from a wash of synths to a full, unhurried groove.",
+    "moments": [
+      { "seconds": 0, "title": "Opening notes" },
+      { "seconds": 29, "title": "The pulse settles in" },
+      { "seconds": 84, "title": "A wider horizon" },
+      { "seconds": 144, "title": "Into the valley" },
+      { "seconds": 201, "title": "The last refrain" }
+    ]
+  },
+  "iris": {
+    "text": "Watch the music move.",
+    "at": 3,
+    "length": 2,
+    "image": {
+      "src": "dawn-motion.webp",
+      "alt": "Dancers leaving trails of blue and orange light on stage"
+    },
+    "title": "Dawn in motion",
+    "caption": "Explore the cover of Dawn and five albums in the studio’s rotation."
+  },
+  "events": {
+    "title": "Dawn listening rooms",
+    "description": "An hour of music and panoramic projections. Hear Dawn in surround sound, then stay for a walkthrough of the five animated scenes.",
+    "currency": "INR",
+    "duration": 60,
+    "dates": [
+      { "start": "2027-02-13T18:30:00+05:30", "zone": "Asia/Kolkata", "city": "Mumbai", "venue": "Harbour Studio", "price": 650 },
+      { "start": "2027-02-20T19:00:00+05:30", "zone": "Asia/Kolkata", "city": "Bengaluru", "venue": "The Glasshouse", "price": 500 },
+      { "start": "2027-02-27T18:30:00+05:30", "zone": "Asia/Kolkata", "city": "New Delhi", "venue": "Lodhi Listening Room", "price": 550 }
+    ]
+  },
+  "faq": [
+    { "question": "What happens at a listening room?", "answer": "The program pairs instrumental music with projections on three walls. The final 15 minutes are a conversation about how sound and movement fit together." },
+    { "question": "Are these real tickets?", "answer": "These dates and venues are examples. The checkout runs on this device with a test card. No money changes hands. A demo pass is saved in this browser and cannot be used for entry." },
+    { "question": "Can I use Dawn in my own film?", "answer": "The sample track is offered under Creative Commons Attribution 3.0. Open the license in Credits for the terms and keep the artist, track and source links with your project." }
+  ],
+  "gallery": "albums",
+  "description": "Soft piano and a slow, pulsing beat open into a wash of synths. Dawn is an instrumental chillstep single by Sappheiros.",
+  "links": [
+    { "label": "Spotify", "url": "https://open.spotify.com/track/7xCONGtbm4ju8pKuy2HkNu" },
+    { "label": "Apple Music", "url": "https://music.apple.com/us/song/1454017949" },
+    { "label": "YouTube", "url": "https://www.youtube.com/watch?v=DUWRbl3eVi0" },
+    { "label": "SoundCloud", "url": "https://soundcloud.com/sappheirosmusic/dawn" },
+    { "label": "Bandcamp", "url": "https://sappheiros.bandcamp.com/track/dawn" }
+  ],
+  "credits": [
+    { "role": "Music & production", "name": "Sappheiros", "url": "https://sappheiros.bandcamp.com/track/dawn" },
+    { "role": "Audio provided by", "name": "BreakingCopyright", "url": "https://breakingcopyright.com/song/sappheiros-dawn" },
+    { "role": "Music license", "name": "CC BY 3.0", "url": "https://creativecommons.org/licenses/by/3.0/" },
+    { "role": "Photography", "name": "Yazid N", "url": "https://unsplash.com/photos/dancer-in-long-exposure-light-trails-kzKXu82wqY4" }
+  ]
+}

@@ -1,0 +1,136 @@
+@property --glass-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -75deg;
+}
+
+@property --glass-shine {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -45deg;
+}
+
+.glass-button {
+  --glass-time: .4s;
+  --glass-ease: cubic-bezier(.25,1,.5,1);
+  --glass-light: var(--ink, white);
+  --glass-depth: var(--sky, #040d2b);
+  --glass-fill: color-mix(in srgb, var(--paper, #0e1d55) 82%, transparent);
+  --glass-halo: 0 .45em 1.15em -.25em color-mix(in srgb, var(--glass-depth) 55%, transparent);
+  --glass-reflection: .45;
+  --glass-glint: .16;
+  color: var(--glass-light);
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  -webkit-tap-highlight-color: transparent;
+}
+.glass-size-default { padding: 0 24px; min-height: 50px; font-weight: 600 }
+.glass-size-sm { padding: 0 16px; min-height: 44px; font-size: .9rem; font-weight: 550 }
+.glass-size-lg { padding: 0 32px; min-height: 58px; font-size: 1.125rem; font-weight: 600 }
+.glass-size-icon { width: 44px; height: 44px; flex: none; padding: 0 }
+.glass-tone-accent {
+  --glass-fill: color-mix(in srgb, var(--accent, #fff9ef) 96%, transparent);
+  --glass-halo: var(--glow, 0 6px 18px -6px var(--accent));
+  --glass-glint: .36;
+  --glass-reflection: .75;
+  color: var(--glass-depth);
+  font-weight: 650;
+}
+
+.glass-button-wrap, .glass-button-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.glass-button-shadow {
+  box-shadow: var(--glass-halo);
+  transition: filter var(--glass-time) var(--glass-ease), opacity var(--glass-time);
+}
+.glass-button-shadow::after {
+  content: "";
+  position: absolute;
+  inset: .6em .3em -.24em;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 60%, var(--glass-depth));
+  opacity: .34;
+  filter: blur(.26em);
+  transition: transform var(--glass-time) var(--glass-ease), opacity var(--glass-time);
+}
+.glass-button-wrap {
+  overflow: hidden;
+  background: linear-gradient(-75deg, transparent 12%, #ffffff19, transparent 88%), var(--glass-fill);
+  box-shadow: inset 0 .15em .29em #ffffff36, inset 0 -.18em .32em #111e642e,
+    0 .25em .18em -.18em #0e1a6266;
+  -webkit-backdrop-filter: blur(14px) saturate(1.35);
+  backdrop-filter: blur(14px) saturate(1.35);
+  transition: box-shadow var(--glass-time) var(--glass-ease), transform var(--glass-time) var(--glass-ease);
+}
+/* Fade opposing reflections inward so the rim never draws a hard outline. */
+.glass-button-wrap::before, .glass-button-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.glass-button-wrap::before {
+  background: conic-gradient(from var(--glass-angle),
+    white, transparent 9% 39%, white 50%, transparent 60% 90%, white);
+  mask-image: radial-gradient(ellipse closest-side, transparent 65%, #fff);
+  filter: blur(.18em);
+  opacity: var(--glass-reflection);
+  transition: --glass-angle .5s ease;
+}
+.glass-button-wrap::after {
+  background: linear-gradient(var(--glass-shine), transparent 32%, white 43% 49%, transparent 56%);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  opacity: var(--glass-glint);
+  mix-blend-mode: screen;
+  transition: background-position .5s var(--glass-ease), --glass-shine .5s var(--glass-ease);
+}
+.glass-button-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  position: relative;
+  text-shadow: 0 .12em .14em color-mix(in srgb, currentColor 12%, transparent);
+  transition: text-shadow var(--glass-time) var(--glass-ease), transform var(--glass-time) var(--glass-ease);
+}
+@media (hover:hover) and (pointer:fine) {
+  .glass-button:not(:disabled):hover .glass-button-wrap::before { --glass-angle: -125deg }
+  .glass-button:not(:disabled):hover .glass-button-wrap::after { background-position: 28% 50% }
+  .glass-button:not(:disabled):hover .glass-button-shadow { filter: blur(.08em) }
+  .glass-button:not(:disabled):hover .glass-button-text { text-shadow: .025em .025em .025em #1421461a }
+}
+.glass-button:not(:disabled):active .glass-button-wrap {
+  box-shadow: inset 0 .23em .4em #11206a40, inset 0 -.14em .25em #ffffff48;
+}
+.glass-button:not(:disabled):active .glass-button-wrap::after {
+  --glass-shine: -15deg;
+  background-position: 50% 15%;
+}
+.glass-button:not(:disabled):active .glass-button-shadow { opacity: .65 }
+@media (prefers-reduced-motion:no-preference) {
+  @media (hover:hover) and (pointer:fine) {
+    .glass-button:where(:not(:disabled):hover) .glass-button-shadow::after { transform: translateY(-.2em) }
+    .glass-button:where(:not(:disabled):hover) :is(.glass-button-wrap,.glass-button-text) { transform: scale(.975) }
+  }
+  .glass-button:where(:not(:disabled):active) :is(.glass-button-wrap,.glass-button-text) { transform: rotateX(24deg) scale(.975) }
+}
+[data-motion=false] .glass-button :is(.glass-button-wrap,.glass-button-shadow,.glass-button-text),
+[data-motion=false] .glass-button span::before, [data-motion=false] .glass-button span::after {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .glass-button span, .glass-button span::before, .glass-button span::after { transition: none }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  .glass-button-wrap { background: var(--paper); backdrop-filter: none; box-shadow: none }
+  .glass-tone-accent .glass-button-wrap { background: var(--accent) }
+  .glass-button-shadow, .glass-button-wrap::after, .glass-button-wrap::before { display: none }
+}
